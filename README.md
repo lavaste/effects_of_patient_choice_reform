@@ -9,6 +9,9 @@
 ```
 effects_of_patient_choice_reform/
 ├── data/
+│   ├── expenditure_data/
+│   ├── shapefiles/
+│   ├── hospital_district_key/
 │   └── [timestamped folders]
 ├── output/
 │   └── [timestamped folders]
