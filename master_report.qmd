@@ -1,0 +1,170 @@
+---
+title: "Improving Performance Through Allocation and Competition"
+author:
+   - Konsta Lavaste
+   - Mika Kortelainen
+   - Liisa T. Laine
+   - Tanja Saxell
+   - Luigi Siciliani
+format: gfm
+editor: visual
+bibliography: grateful-refs.bib
+---
+
+Version: `r format(Sys.Date(), "%Y-%m-%d")`
+
+Rendered by: Konsta Lavaste
+
+## Preliminaries
+
+```{r}
+#| label: preliminaries
+#| echo: true
+#| output: false
+
+# Fresh start
+  rm(list=ls())
+  gc()
+
+# Load 'here' package for relative file paths
+  library(here)
+
+# Run setup script
+  source(here("scripts", "00_setup.R"), echo = FALSE)
+```
+
+## Maps
+
+This section will create maps using R. There will be three maps:
+
+1.  Main map showing reform and control areas as well as all hospitals
+2.  Map showing locations of different types of hospital (teaching, central, and regional)
+3.  Map showing which part of the reform area was excluded from the baseline analysis due to a hospital closure
+
+```{r}
+#| label: maps
+#| echo: true
+#| message: false
+#| warning: false
+#| fig-align: center
+#| fig-height: 8
+#| fig-width: 6
+#| output: true
+#| results: false
+
+# Which year's hospital districts we want to use
+  hospitaldistricts_year <- 2007
+
+# Run the script
+  source(here("scripts", "01_maps.R"), echo = FALSE)
+```
+
+## Effects on hospital expenditures
+
+This part will be performed in Stata, except for importing the price index, which we will do in R.
+
+First set Stata settings. Create the Stata ptofile file to our here() directory which will make it Stata's working directory too:
+
+```{r}
+#| label: profile
+#| results: asis
+#| message: false
+#| warning: false
+
+# Write an empty profile file for Stata
+  writeLines("* Project profile", here("profile.do"))
+```
+
+Also, import the price index data using R.
+
+```{r}
+#| label: price_index
+#| results: asis
+#| message: false
+#| warning: false
+
+# Set the base year for price index
+  base_year <- 2000
+
+# Run setup script
+  source(here("scripts", "02_price_index.R"), echo = FALSE)
+```
+
+Now, set up everything we need:
+
+```{stata setup_stata, collectcode=TRUE, echo=TRUE, output=FALSE}
+
+// Fresh start
+  clear all
+  macro drop _all
+
+// Stata version
+  version 17
+
+// Install required packages if uninstalled
+  foreach pkg in estout require ftools reghdfe {
+    capture which `pkg'
+    if _rc != 0 {
+        ssc install `pkg', replace
+    }
+  }
+  foreach pkg in ftools {
+    `pkg', compile
+  }
+
+// Retrieve date for folder naming
+  global tag = string(date("`c(current_date)'", "DMY"), "%tdCCYY-NN-DD")
+```
+
+Next let's prepare the data:
+
+```{stata expenditure_data, collectcode=TRUE, echo=TRUE, output=FALSE}
+
+// Set the time span
+  global analysis_begin = 2004
+  global analysis_end = 2010
+
+// Run the script
+  do scripts/02_expenditure_data.do
+
+```
+
+Produce descriptive statistics:
+
+```{stata expenditure_descriptive, collectcode=TRUE, echo=TRUE, output=FALSE}
+
+// Run the script
+  do scripts/02_expenditure_descriptive.do
+
+```
+
+Estimate the results:
+
+```{stata expenditure_estimation, collectcode=TRUE, echo=TRUE, output=TRUE}
+
+// Run the script
+  do scripts/02_expenditure_estimation.do
+
+```
+
+## Package bibliography
+
+```{r}
+#| label: bibliography
+#| results: asis
+#| message: false
+#| warning: false
+
+# Create
+  bibliography <- cite_packages(output = "table",
+                                out.dir = ".",
+                                omit = NULL,
+                                include.RStudio = FALSE,
+                                cite.tidyverse = TRUE,
+                                dependencies = FALSE,
+                                pkgs = "Session"
+                                )
+
+# Print
+  knitr::kable(bibliography)
+```

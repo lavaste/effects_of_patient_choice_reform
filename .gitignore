@@ -1,0 +1,18 @@
+# R
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Stata
+*.gph
+*.smcl
+*.stpr
+*.stsem
+~*.stswp
+profile.do
+
+# Part of the data is not publicly available, so I canät upload it to the repo
+/data/expenditure_data
+/data/shapefiles
+/data/hospital_district_key
