@@ -42,7 +42,7 @@ Produces three maps:
 
 1. `map_main.pdf`: Map of Finland with reform and control areas as well as hospitals that performed orthopeadic surgeries in 2004–2010. Reform and control area hospitals are displayed differently.
 2. `map_bytype.pdf`: Map of Finland with reform and control areas as well as hospitals that performed orthopeadic surgeries in 2004–2010. Teaching, central, and regional hospitals are displayed differently.
-3. `map_excluded.pdf`: Map of reform area displaying the area excluded fromt he baseline analysis due to a hospital closure in the pre-reform period.
+3. `map_excluded.pdf`: Map of reform area displaying the area excluded fromt he baseline analysis due to a hospital closure in the pre-reform period. *NOTE: This figure is not currently not displayed in the paper.*
 
 ### 2) Analysis on the effects of the patient choice reform on surgical expenditures
 
@@ -51,8 +51,8 @@ Unlike the main analysis, we run this analysis using open source data from Finni
 2. The expenditures were deflated using [price index of public expenditure](https://stat.fi/en/statistics/jmhi).
 
 The output includes:
-1. `sum_costs.tex`: Summary statistics of the estimation sample.
+1. `sum_costs.tex`: Summary statistics of the estimation sample. *NOTE: This table is not currently not displayed in the paper.*
 2. `sum_oc_costs_per_spell.tex`: Pre-reform means of the expenditure per patient (€) by hospital type.
 3. `sum_oc_costs_total.tex`: Pre-reform means of the total expenditure (€) by hospital type.
 4. `results_expenditures_post2007.tex`: Estimation results if we define the post-reform period to begin from 2007.
-5. `results_expenditures_post2008.tex`: Estimation results if we define the post-reform period to begin from 2008.
+5. `results_expenditures_post2008.tex`: Estimation results if we define the post-reform period to begin from 2008. *NOTE: This table is not currently not displayed in the paper.*
