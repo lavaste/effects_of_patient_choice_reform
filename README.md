@@ -28,13 +28,13 @@ effects_of_patient_choice_reform/
 └── master_report.qmd
 ```
 
-**Main file**: Run the whole script from `master_report.qmd`.
+**Master script**: `master_report.qmd`.
 
-**Scripts**: The master report calls for R (`.R`) and Stata (`.do`) scripts which are stored in `scripts` folder.
+**Other scripts**: The master script calls for R (`.R`) and Stata (`.do`) scripts which are stored in the `scripts` folder.
 
 ## Output
 
-The output is reported in the master report (`master_report.md`) and separate files in the timestamped subfolders within the `output` folder.
+The master script produces graphs and tables which can be viewed from the master report (`master_report.md`) or from separate files in the timestamped subfolders within the `output` folder. The master report also includes full regression output from Stata.
 
 ### 1) Maps
 
